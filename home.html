@@ -4,46 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Loose Threads — Static Page Archive</title>
-  <meta name="description" content="A minimal, pastel-toned home page collecting static HTML projects in the Loose Threads archive.">
+  <meta name="description" content="A quiet home page collecting static HTML projects in the Loose Threads archive.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="site-shell">
-  <nav class="site-nav site-container" aria-label="Primary navigation">
-    <a class="brand-mark" href="home.html">Loose Threads</a>
-    <div class="nav-links">
-      <a class="pill-link" href="#pages">Browse pages</a>
-      <a class="pill-link" href="https://pages.github.com/" rel="noreferrer">GitHub Pages ready</a>
-    </div>
-  </nav>
+  <header class="site-header site-container">
+    <a class="site-name" href="home.html">Loose Threads</a>
+    <p class="site-note">Static HTML pages</p>
+  </header>
 
-  <main>
-    <section class="hero-home site-container">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow-soft">Static stories, one shelf</span>
-          <h1 class="home-title">A light-filled index for every page.</h1>
-          <p class="home-subtitle">Loose Threads gathers standalone HTML essays, registers, visualizations, and experiments into a single blog-style landing page for simple GitHub Pages publishing.</p>
-        </div>
-        <aside class="feature-panel" aria-label="Archive highlights">
-          <div class="orbit" aria-hidden="true"></div>
-          <div>
-            <p class="section-kicker">How it works</p>
-            <p class="section-copy">Each card below points to one HTML file in this repository and includes a live mini preview. Add a new entry in the page list script to publish the next article.</p>
-          </div>
-        </aside>
-      </div>
+  <main class="site-container">
+    <section class="home-intro" aria-labelledby="homeTitle">
+      <p class="home-kicker">Published pages</p>
+      <h1 class="home-title" id="homeTitle">Loose Threads</h1>
+      <p class="home-subtitle">A simple index for standalone essays, registers, visualizations, and experiments hosted from this repository.</p>
     </section>
 
-    <section class="page-index site-container" id="pages">
-      <p class="section-kicker">Published pages</p>
-      <h2 class="section-title">Latest from the archive</h2>
-      <p class="section-copy">A curated home for independent static pages. Cards are intentionally simple so future pages can be added by editing only the small data block at the bottom of this file.</p>
-      <div class="card-grid" id="pageGrid" aria-live="polite"></div>
+    <section class="page-list" id="pages" aria-label="Published static pages">
+      <div class="page-grid" id="pageGrid" aria-live="polite"></div>
     </section>
   </main>
 
   <footer class="site-footer site-container">
-    <p>Built as a static HTML homepage. Host this repository with GitHub Pages and point visitors to <code>home.html</code>.</p>
+    <p>Add a new HTML file, then add one small object in the page list below.</p>
   </footer>
 
   <script>
@@ -52,20 +35,22 @@
         file: "india_paper_leak_register.html",
         title: "The Paper Leak Register",
         description: "A compiled, filterable register of government examination leaks, cancellations, delayed results, and recruitment disruptions across India from 2000–2026.",
-        tags: ["Data register", "India", "Exams"]
+        tags: ["Data register", "India", "Exams"],
+        preview: "Government examination leaks, cancellations, stalled recruitments and delayed results across India's states and the Centre, 2000–2026."
       }
 
       /*
       Future page template:
       1. Add your new .html file to this repository.
       2. Uncomment and duplicate the block below.
-      3. Change only file, title, description, and tags.
+      3. Change only file, title, description, tags, and preview.
 
       ,{
         file: "new_static_page.html",
         title: "New Static Page Title",
-        description: "A short one- or two-sentence preview that appears on the home page card.",
-        tags: ["Essay", "Research", "Interactive"]
+        description: "A short one- or two-sentence overview for the home page card.",
+        tags: ["Essay", "Research"],
+        preview: "A compact text preview of the page. Keep this stable and short so it works on every screen size."
       }
       */
     ];
@@ -74,16 +59,17 @@
 
     pageGrid.innerHTML = pages.map((page) => `
       <article class="page-card">
-        <div class="preview-frame-wrap">
-          <div class="preview-fallback">Preview unavailable? Open the page.</div>
-          <iframe class="preview-frame" src="${page.file}" title="Preview of ${page.title}" loading="lazy" tabindex="-1"></iframe>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">${page.tags.map((tag) => `<span class="meta-chip">${tag}</span>`).join("")}</div>
-          <h3 class="card-title">${page.title}</h3>
-          <p class="card-description">${page.description}</p>
-          <a class="card-link" href="${page.file}">Read page <span aria-hidden="true">→</span></a>
-        </div>
+        <a class="page-card-link" href="${page.file}" aria-label="Open ${page.title}">
+          <div class="page-preview" aria-hidden="true">
+            <span>${page.preview}</span>
+          </div>
+          <div class="card-content">
+            <div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+            <h2>${page.title}</h2>
+            <p>${page.description}</p>
+            <span class="read-more">Read page →</span>
+          </div>
+        </a>
       </article>
     `).join("");
   </script>
