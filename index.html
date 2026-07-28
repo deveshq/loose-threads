@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loose Threads — Static Page Archive</title>
+  <meta name="description" content="A quiet home page collecting static HTML projects in the Loose Threads archive.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="site-shell">
+  <header class="site-header site-container">
+    <a class="site-name" href="index.html">Loose Threads</a>
+    <p class="site-note">Static HTML pages</p>
+  </header>
+
+  <main class="site-container">
+    <section class="home-intro" aria-labelledby="homeTitle">
+      <p class="home-kicker">Published pages</p>
+      <h1 class="home-title" id="homeTitle">Loose Threads</h1>
+      <p class="home-subtitle">A simple index for standalone essays, registers, visualizations, and experiments hosted from this repository.</p>
+    </section>
+
+    <section class="page-list" id="pages" aria-label="Published static pages">
+      <div class="page-grid" id="pageGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-container">
+    <p>Add a new HTML file, then add one small object in the page list below.</p>
+  </footer>
+
+  <script>
+    const pages = [
+      {
+        file: "india_paper_leak_register.html",
+        title: "The Paper Leak Register",
+        description: "A compiled, filterable register of government examination leaks, cancellations, delayed results, and recruitment disruptions across India from 2000–2026.",
+        tags: ["Data register", "India", "Exams"],
+        preview: "Government examination leaks, cancellations, stalled recruitments and delayed results across India's states and the Centre, 2000–2026."
+      }
+
+      /*
+      Future page template:
+      1. Add your new .html file to this repository.
+      2. Uncomment and duplicate the block below.
+      3. Change only file, title, description, tags, and preview.
+
+      ,{
+        file: "new_static_page.html",
+        title: "New Static Page Title",
+        description: "A short one- or two-sentence overview for the home page card.",
+        tags: ["Essay", "Research"],
+        preview: "A compact text preview of the page. Keep this stable and short so it works on every screen size."
+      }
+      */
+    ];
+
+    const pageGrid = document.querySelector("#pageGrid");
+
+    pageGrid.innerHTML = pages.map((page) => `
+      <article class="page-card">
+        <a class="page-card-link" href="${page.file}" aria-label="Open ${page.title}">
+          <div class="page-preview" aria-hidden="true">
+            <span>${page.preview}</span>
+          </div>
+          <div class="card-content">
+            <div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+            <h2>${page.title}</h2>
+            <p>${page.description}</p>
+            <span class="read-more">Read page →</span>
+          </div>
+        </a>
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>
